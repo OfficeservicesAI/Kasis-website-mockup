@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasis Clean Water Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style>
+:root {
+  --navy: #093C62; --navy-light: #144c77; --navy-dark: #05233c;
+  --gold: #F1B414; --gold-light: #f5c64b; --gold-dark: #d19a0d;
+  --gray-dark: #575B61; --gray-light: #F8F8F8;
+  --teal-gray: #37515D; --teal: #419AAE;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Lato',sans-serif;color:var(--gray-dark);background:#fff;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;}
+.page{display:none;} .page.active{display:block;}
+@keyframes ping{75%,100%{transform:scale(2);opacity:0;}}
+.ping{animation:ping 1.5s cubic-bezier(0,0,.2,1) infinite;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{animation:fadeUp .6s ease both;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.07);box-shadow:0 2px 16px rgba(9,60,98,.06);}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:80px;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-text{display:flex;flex-direction:column;}
+.logo-name{font-family:'Inter',sans-serif;font-weight:800;font-size:28px;color:var(--navy);line-height:1;letter-spacing:-.5px;}
+.logo-sub{font-family:'Inter',sans-serif;font-weight:500;font-size:8.5px;color:var(--gray-dark);letter-spacing:1.8px;text-transform:uppercase;margin-top:3px;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-link{font-family:'Inter',sans-serif;font-weight:500;font-size:14px;color:var(--gray-dark);padding:8px 14px;border-radius:6px;cursor:pointer;transition:all .2s;}
+.nav-link:hover,.nav-link.active{color:var(--navy);background:rgba(9,60,98,.05);}
+.nav-cta{font-family:'Inter',sans-serif;font-weight:700;font-size:14px;color:var(--navy);background:var(--gold);padding:10px 22px;border-radius:4px;margin-left:8px;cursor:pointer;transition:all .2s;box-shadow:0 2px 8px rgba(241,180,20,.3);}
+.nav-cta:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 4px 14px rgba(241,180,20,.4);}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+.mobile-menu{display:none;background:#fff;border-top:1px solid rgba(0,0,0,.07);padding:12px 24px 24px;}
+.mobile-menu .nav-link{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.05);border-radius:0;}
+.mobile-menu .nav-cta{display:block;text-align:center;margin:16px 0 0;padding:14px;border-radius:4px;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(9,60,98,.95) 0%,rgba(9,60,98,.75) 50%,rgba(9,60,98,.45) 100%);}
+.hero-content{max-width:1280px;margin:0 auto;padding:130px 24px 80px;position:relative;z-index:10;max-width:700px;}
+.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(55,81,93,.5);backdrop-filter:blur(12px);border-radius:50px;padding:8px 20px;margin-bottom:28px;border:1px solid rgba(255,255,255,.12);}
+.badge-dot{position:relative;display:flex;height:10px;width:10px;}
+.badge-dot-outer{position:absolute;inset:0;border-radius:50%;background:var(--gold);opacity:.75;}
+.badge-dot-inner{position:relative;height:10px;width:10px;border-radius:50%;background:var(--gold);display:block;}
+.badge-text{font-family:'Inter',sans-serif;font-weight:600;font-size:11px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;}
+h1.hero-title{font-family:'Inter',sans-serif;font-weight:900;font-size:clamp(38px,6vw,68px);color:#fff;line-height:1.08;margin-bottom:24px;}
+.gold-text{color:var(--gold);}
+.hero-desc{font-family:'Lato',sans-serif;font-weight:300;font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,.9);line-height:1.75;margin-bottom:44px;max-width:580px;}
+.btn-row{display:flex;flex-wrap:wrap;gap:16px;}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy);font-family:'Inter',sans-serif;font-weight:700;font-size:16px;padding:16px 32px;border-radius:4px;cursor:pointer;box-shadow:0 4px 20px rgba(241,180,20,.4);transition:all .2s;border:none;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(241,180,20,.5);background:var(--gold-light);}
+.btn-outline{display:inline-flex;align-items:center;background:transparent;color:#fff;font-family:'Inter',sans-serif;font-weight:600;font-size:16px;padding:16px 32px;border-radius:4px;cursor:pointer;border:1px solid rgba(255,255,255,.35);transition:all .2s;}
+.btn-outline:hover{background:rgba(255,255,255,.1);}
+.btn-outline-dark{display:inline-flex;align-items:center;background:transparent;color:var(--gray-dark);font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:10px 24px;border-radius:4px;cursor:pointer;border:1px solid rgba(0,0,0,.15);transition:all .2s;}
+.btn-outline-dark:hover{border-color:var(--navy);color:var(--navy);}
+.wave-bottom{position:absolute;bottom:0;left:0;right:0;line-height:0;transform:rotate(180deg);}
+
+/* SECTIONS */
+section{padding:100px 24px;}
+.container{max-width:1280px;margin:0 auto;}
+.container-sm{max-width:900px;margin:0 auto;}
+.section-tag{font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+.section-tag.teal{color:var(--teal);}
+.section-tag.gold{color:var(--gold-dark);}
+.section-tag.navy{color:var(--navy);}
+h2.section-title{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:var(--navy);margin:14px 0 0;line-height:1.2;}
+.divider{width:80px;height:4px;background:var(--gold);border-radius:2px;margin:24px 0 32px;}
+.divider-sm{width:60px;height:3px;background:var(--gold);border-radius:2px;margin:20px 0 28px;}
+.text-body{font-family:'Lato',sans-serif;font-size:17px;color:var(--gray-dark);line-height:1.75;}
+
+/* GRID HELPERS */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:80px;align-items:center;}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;}
+
+/* CARDS */
+.card{background:#fff;padding:36px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.06);transition:all .3s;}
+.card:hover{box-shadow:0 12px 40px rgba(9,60,98,.12);transform:translateY(-4px);}
+.card-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
+.card h3{font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:12px;}
+.card p{font-family:'Lato',sans-serif;font-size:14px;color:var(--gray-dark);line-height:1.7;}
+.app-card{border:1px solid rgba(0,0,0,.1);border-radius:16px;padding:36px;cursor:pointer;display:flex;flex-direction:column;transition:all .3s;}
+.app-card:hover{box-shadow:0 12px 40px rgba(9,60,98,.12);transform:translateY(-4px);}
+.app-icon-circle{width:64px;height:64px;border-radius:50%;background:var(--gray-light);display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:background .3s;}
+.app-card h3{font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;}
+.app-card p{font-family:'Lato',sans-serif;font-size:14px;color:var(--gray-dark);line-height:1.65;flex-grow:1;}
+
+/* INFO BOXES */
+.feature-box{background:var(--gray-light);padding:28px;border-radius:12px;}
+.feature-box .icon-wrap{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.feature-box h4{font-family:'Inter',sans-serif;font-weight:700;font-size:15px;color:var(--navy);margin-bottom:8px;}
+.feature-box p{font-family:'Lato',sans-serif;font-size:13px;color:var(--gray-dark);line-height:1.6;}
+
+/* NAVY SECTION */
+.bg-navy{background:var(--navy);}
+.bg-navy h2,.bg-navy h3,.bg-navy h4{color:#fff;}
+.bg-navy p{color:rgba(255,255,255,.75);}
+
+/* IMAGE SECTION */
+.img-block{position:relative;}
+.img-block .bg-tilt{position:absolute;inset:-16px;background:var(--gray-light);border-radius:16px;transform:rotate(3deg);}
+.img-block .img-wrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 25px 60px rgba(9,60,98,.15);}
+.img-block img{width:100%;height:500px;object-fit:cover;}
+.img-float{position:absolute;bottom:-32px;left:-32px;background:#fff;padding:24px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.12);border:1px solid rgba(0,0,0,.05);max-width:280px;}
+
+/* PAGE HERO */
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);padding:160px 24px 100px;}
+.page-hero h1{font-family:'Inter',sans-serif;font-weight:900;font-size:clamp(36px,5vw,64px);color:#fff;margin-top:16px;margin-bottom:24px;line-height:1.08;}
+.page-hero p{font-family:'Lato',sans-serif;font-weight:300;font-size:20px;color:rgba(255,255,255,.8);max-width:620px;line-height:1.7;}
+
+/* TABLE */
+.compare-table{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 30px rgba(9,60,98,.08);}
+.compare-header{display:grid;grid-template-columns:1fr 140px 140px;background:var(--navy);padding:16px 32px;}
+.compare-header span{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;}
+.compare-row{display:grid;grid-template-columns:1fr 140px 140px;padding:15px 32px;align-items:center;}
+.compare-row:nth-child(even){background:#FAFBFC;}
+.compare-row span.feat{font-family:'Lato',sans-serif;font-size:15px;color:var(--gray-dark);}
+.check{background:rgba(65,154,174,.12);color:var(--teal);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;margin:0 auto;}
+.cross{background:rgba(220,50,50,.1);color:#dc3232;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;margin:0 auto;}
+
+/* SOLUTIONS DETAIL */
+.sol-section{padding:100px 24px;border-top:1px solid rgba(0,0,0,.05);}
+.sol-section:nth-child(even){background:var(--gray-light);}
+.sol-icon-wrap{display:flex;align-items:center;gap:16px;margin-bottom:24px;}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+.check-list li{display:flex;align-items:center;gap:12px;font-family:'Lato',sans-serif;font-size:15px;color:var(--gray-dark);}
+.check-list .ci{width:22px;height:22px;border-radius:50%;background:rgba(65,154,174,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* INVEST PROCEED */
+.proceed-card{background:#fff;padding:32px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.06);position:relative;overflow:hidden;}
+.proceed-num{position:absolute;top:16px;right:20px;font-family:'Inter',sans-serif;font-weight:800;font-size:36px;color:rgba(9,60,98,.06);}
+
+/* TEAM */
+.team-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:60px;align-items:center;margin-bottom:64px;}
+.team-avatar{width:200px;height:200px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.team-name{font-family:'Inter',sans-serif;font-weight:800;font-size:34px;color:var(--navy);margin:10px 0 6px;}
+.team-title{font-family:'Inter',sans-serif;font-weight:500;font-size:16px;color:var(--gray-dark);margin-bottom:24px;}
+
+/* NEWS */
+.news-featured{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;background:var(--gray-light);border-radius:20px;overflow:hidden;margin-bottom:64px;}
+.news-featured-content{padding:48px;}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:32px;}
+.news-card{border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,.07);box-shadow:0 2px 12px rgba(0,0,0,.04);transition:all .3s;background:#fff;}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(9,60,98,.12);}
+.news-card img{width:100%;height:200px;object-fit:cover;}
+.news-card-body{padding:32px;}
+.news-tag{font-family:'Inter',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:4px;}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:80px;}
+.contact-info-item{display:flex;gap:20px;align-items:flex-start;margin-bottom:28px;}
+.contact-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.form-group{margin-bottom:24px;}
+.form-group label{display:block;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;color:var(--navy);margin-bottom:8px;}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:14px 16px;border-radius:6px;border:1.5px solid rgba(0,0,0,.12);font-family:'Lato',sans-serif;font-size:15px;color:var(--gray-dark);outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--navy);}
+.form-group textarea{resize:vertical;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+/* CTA BANNER */
+.cta-banner{background:var(--navy);padding:80px 24px;text-align:center;position:relative;overflow:hidden;}
+.cta-banner h2{font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(26px,4vw,38px);color:#fff;margin-bottom:20px;}
+.cta-banner p{font-family:'Lato',sans-serif;font-size:17px;color:rgba(255,255,255,.75);margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto;}
+
+/* FOOTER */
+footer{background:var(--teal-gray);padding:80px 24px 40px;}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:48px;margin-bottom:64px;}
+.footer-brand p{font-family:'Lato',sans-serif;font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;margin:24px 0;}
+.footer-col h4{font-family:'Inter',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:24px;}
+.footer-link{display:block;font-family:'Lato',sans-serif;font-size:14px;color:rgba(255,255,255,.65);cursor:pointer;margin-bottom:12px;transition:color .2s;}
+.footer-link:hover{color:#fff;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;}
+.footer-bottom p{font-family:'Lato',sans-serif;font-size:12px;color:rgba(255,255,255,.4);}
+.social-link{color:rgba(255,255,255,.5);font-size:22px;margin-right:16px;transition:color .2s;}
+.social-link:hover{color:var(--gold);}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px;border-top:1px solid rgba(255,255,255,.1);padding-top:48px;margin-top:64px;}
+.stat h4{font-family:'Inter',sans-serif;font-weight:700;font-size:20px;color:#fff;margin-bottom:6px;}
+.stat p{font-family:'Lato',sans-serif;font-size:13px;color:rgba(255,255,255,.5);}
+
+/* CALLOUT BOX */
+.callout{background:#fff;border-radius:16px;padding:40px;border:1px solid rgba(0,0,0,.07);position:relative;overflow:hidden;margin-top:48px;}
+.callout-glow{position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(65,154,174,.06);border-radius:50%;filter:blur(40px);}
+.callout-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;position:relative;}
+.callout a{display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;color:var(--teal);cursor:pointer;transition:color .2s;}
+.callout a:hover{color:var(--teal-gray);}
+
+/* EMERGING CARDS */
+.emerging-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:36px;}
+.emerging-card .e-icon{width:56px;height:56px;border-radius:12px;background:rgba(241,180,20,.12);display:flex;align-items:center;justify-content:center;margin-bottom:24px;}
+.emerging-card h3{font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:#fff;margin-bottom:14px;}
+.emerging-card p{font-family:'Lato',sans-serif;font-size:14px;color:rgba(255,255,255,.65);line-height:1.7;}
+
+/* VALUES */
+.value-item{padding:36px;text-align:center;}
+.value-icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.value-item h3{font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:12px;}
+.value-item p{font-family:'Lato',sans-serif;font-size:14px;color:var(--gray-dark);line-height:1.65;}
+
+/* NEWSLETTER */
+.newsletter-section{padding:80px 24px;background:var(--gray-light);border-top:1px solid rgba(0,0,0,.06);text-align:center;}
+.newsletter-section h2{font-family:'Inter',sans-serif;font-weight:700;font-size:30px;color:var(--navy);margin-bottom:16px;}
+.newsletter-section p{font-family:'Lato',sans-serif;font-size:16px;color:var(--gray-dark);margin-bottom:36px;}
+.newsletter-form{display:flex;gap:12px;max-width:480px;margin:0 auto;}
+.newsletter-form input{flex:1;padding:14px 20px;border-radius:4px;border:1px solid rgba(0,0,0,.15);font-family:'Lato',sans-serif;font-size:15px;color:var(--gray-dark);outline:none;}
+.newsletter-form button{background:var(--gold);color:var(--navy);font-family:'Inter',sans-serif;font-weight:700;font-size:14px;padding:14px 24px;border-radius:4px;border:none;cursor:pointer;white-space:nowrap;}
+
+/* SUCCESS */
+.success-box{text-align:center;padding:60px;background:var(--gray-light);border-radius:16px;}
+.success-box .s-icon{width:72px;height:72px;border-radius:50%;background:rgba(65,154,174,.12);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;}
+
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:block;}
+  .mobile-menu.open{display:block;}
+  .hero-content{padding:120px 16px 60px;}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .img-float{display:none;}
+  .compare-header,.compare-row{grid-template-columns:1fr 90px 90px;padding:12px 16px;}
+  .news-featured{grid-template-columns:1fr;}
+  .newsletter-form{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">
+      <svg width="38" height="42" viewBox="0 0 120 130" fill="none">
+        <path d="M60 5C60 5 90 45 90 72C90 89 76.6 103 60 103C43.4 103 30 89 30 72C30 45 60 5 60 5Z" fill="#F1B414"/>
+        <path d="M30 72C30 72 32 60 40 63C48 66 52 78 60 78C68 78 72 66 80 63C88 60 90 72 90 72C90 89 76.6 103 60 103C43.4 103 30 89 30 72Z" fill="#093C62"/>
+        <path d="M38 70C42 62 50 65 56 70C60 73 62 72 66 68" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">Kasis</span>
+        <span class="logo-sub">Clean Water Technologies</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <span class="nav-link" onclick="showPage('about')">About Us</span>
+      <span class="nav-link" onclick="showPage('solutions')">Solutions</span>
+      <span class="nav-link" onclick="showPage('investors')">Investors</span>
+      <span class="nav-link" onclick="showPage('team')">Team</span>
+      <span class="nav-link" onclick="showPage('news')">News</span>
+      <span class="nav-cta" onclick="showPage('contact')">Contact Us</span>
+    </div>
+    <button class="hamburger" onclick="toggleMobile()" aria-label="Menu">
+      <i class="ph ph-list" style="font-size:28px;color:var(--navy);" id="ham-icon"></i>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <span class="nav-link" onclick="showPage('about')">About Us</span>
+    <span class="nav-link" onclick="showPage('solutions')">Solutions</span>
+    <span class="nav-link" onclick="showPage('investors')">Investors</span>
+    <span class="nav-link" onclick="showPage('team')">Team</span>
+    <span class="nav-link" onclick="showPage('news')">News</span>
+    <span class="nav-cta" onclick="showPage('contact')">Contact Us</span>
+  </div>
+</nav>
+
+<!-- ===== HOME ===== -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1550502117-919018b3359d?q=80&w=2070&auto=format&fit=crop" alt="Water background">
+    <div class="hero-overlay"></div>
+    <div style="max-width:1280px;margin:0 auto;padding:130px 24px 80px;position:relative;z-index:10;width:100%;">
+      <div style="max-width:700px;" class="fade-up">
+        <div class="badge">
+          <span class="badge-dot"><span class="badge-dot-outer ping"></span><span class="badge-dot-inner"></span></span>
+          <span class="badge-text">Pioneering KCell Technology</span>
+        </div>
+        <h1 class="hero-title">Smarter Mining<br><span class="gold-text">Through Chemistry.</span></h1>
+        <p class="hero-desc">Revolutionizing industrial processes with a patented, eco-friendly alternative to toxic chemicals. Redefining sustainability in gold extraction and beyond.</p>
+        <div class="btn-row">
+          <span class="btn-gold" onclick="showPage('solutions')">Explore Our Solutions <i class="ph-bold ph-arrow-right"></i></span>
+          <span class="btn-outline" onclick="showPage('investors')">Investor Relations</span>
+        </div>
+      </div>
+    </div>
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width:100%;height:80px;">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="white"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About snippet -->
+  <section style="background:white;">
+    <div class="container">
+      <div class="grid-2">
+        <div>
+          <h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(28px,4vw,40px);color:var(--navy);line-height:1.2;margin-bottom:20px;">Pioneering a Fully Patented New Class of <span style="color:var(--teal);">Functional Materials</span></h2>
+          <div class="divider"></div>
+          <p class="text-body" style="margin-bottom:18px;"><strong>Kasis Clean Water Technologies</strong> is a cutting-edge chemical manufacturing technology company. Our proprietary processes enable <strong>KCell</strong> to exhibit unique chemical properties with global applications.</p>
+          <p class="text-body" style="margin-bottom:18px;">By replacing toxic chemicals like cyanide in gold leaching and metal recovery, we offer one of the most environmentally friendly and cost-effective solutions in the industry.</p>
+          <p class="text-body">With proven success in gold extraction, we are initially focusing on revolutionizing the mining sector while unlocking KCell's vast potential across multiple industries.</p>
+          <div style="display:flex;gap:24px;margin-top:40px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:48px;height:48px;border-radius:50%;background:rgba(9,60,98,.06);display:flex;align-items:center;justify-content:center;"><i class="ph ph-shield-check" style="font-size:22px;color:var(--navy);"></i></div>
+              <div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:14px;color:var(--navy);">Patented Tech</p><p style="font-size:12px;color:#999;">Proven &amp; Protected</p></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:48px;height:48px;border-radius:50%;background:rgba(65,154,174,.06);display:flex;align-items:center;justify-content:center;"><i class="ph ph-leaf" style="font-size:22px;color:var(--teal);"></i></div>
+              <div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:14px;color:var(--navy);">Eco-Friendly</p><p style="font-size:12px;color:#999;">Non-Toxic Solutions</p></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div style="width:48px;height:48px;border-radius:50%;background:rgba(241,180,20,.08);display:flex;align-items:center;justify-content:center;"><i class="ph ph-globe" style="font-size:22px;color:var(--gold-dark);"></i></div>
+              <div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:14px;color:var(--navy);">Global Scale</p><p style="font-size:12px;color:#999;">Multiple Sectors</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="img-block">
+          <div class="bg-tilt"></div>
+          <div class="img-wrap">
+            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=2070&auto=format&fit=crop" alt="Chemistry lab">
+            <div style="position:absolute;inset:0;background:linear-gradient(to top right,rgba(9,60,98,.5),transparent);"></div>
+          </div>
+          <div class="img-float">
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <div style="background:rgba(241,180,20,.12);padding:12px;border-radius:50%;"><i class="ph-fill ph-drop" style="font-size:24px;color:var(--gold);"></i></div>
+              <div>
+                <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:16px;color:var(--navy);margin-bottom:6px;">The "Cyanide Problem"</h3>
+                <p style="font-family:'Lato',sans-serif;font-size:13px;color:var(--gray-dark);line-height:1.5;">Kasis addresses toxic extraction with a revolutionary two-pronged approach.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why KCell -->
+  <section style="background:var(--gray-light);border-top:1px solid rgba(0,0,0,.06);">
+    <div class="container">
+      <div style="text-align:center;max-width:700px;margin:0 auto 60px;">
+        <span class="section-tag teal">The Solution</span>
+        <h2 class="section-title">Why KCell?</h2>
+        <p class="text-body" style="margin-top:20px;">KCell is a functional material with unique redox properties, enabling fast, efficient, and eco-friendly solutions. It offers a safer, scalable alternative to toxic chemicals across multiple industries.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="card-icon" style="background:rgba(65,154,174,.1);"><i class="ph ph-plant" style="font-size:28px;color:var(--teal);"></i></div><h3>Eco-Friendly &amp; Non-Toxic</h3><p>Environmentally safe and sustainable. Eliminates the need for complex detoxification systems required by traditional cyanide processes.</p></div>
+        <div class="card"><div class="card-icon" style="background:rgba(241,180,20,.1);"><i class="ph ph-lightning" style="font-size:28px;color:var(--gold-dark);"></i></div><h3>Highly Efficient</h3><p>Delivers high gold recoveries with fast leach kinetics even at ambient temperatures, outperforming traditional toxic methods.</p></div>
+        <div class="card"><div class="card-icon" style="background:rgba(9,60,98,.08);"><i class="ph ph-chart-line-up" style="font-size:28px;color:var(--navy);"></i></div><h3>Cost-Effective &amp; Scalable</h3><p>Reduces permitting processes and operational costs. Easy and safe to transport, handle, and scale for major industrial operations.</p></div>
+      </div>
+      <div class="callout">
+        <div class="callout-glow"></div>
+        <div class="callout-inner">
+          <div style="max-width:600px;">
+            <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:10px;">Efficient Gold Recovery</h3>
+            <p class="text-body">Implementing a cyanide-free leaching process for sustainable extraction alongside concurrent gold and cyanide recovery from existing leached solutions.</p>
+          </div>
+          <a onclick="showPage('solutions')">View Process Data <i class="ph-bold ph-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications -->
+  <section style="background:white;">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:60px;">
+        <div style="max-width:600px;"><span class="section-tag gold">Global Applications</span><h2 class="section-title">Versatile Chemical Technology Across Critical Sectors</h2></div>
+        <span class="btn-outline-dark" onclick="showPage('solutions')">View All Applications</span>
+      </div>
+      <div class="grid-4">
+        <div class="app-card" onclick="showPage('solutions')"><div class="app-icon-circle"><i class="ph ph-pickaxe" style="font-size:28px;color:var(--navy);"></i></div><h3>Mineral Processing</h3><p>Revolutionizing gold extraction and recovery processes safely without toxic chemicals.</p></div>
+        <div class="app-card" onclick="showPage('solutions')"><div class="app-icon-circle"><i class="ph ph-drop" style="font-size:28px;color:var(--teal);"></i></div><h3>Water Purification</h3><p>Delivering cleaner water solutions by actively removing industrial contaminants.</p></div>
+        <div class="app-card" onclick="showPage('solutions')"><div class="app-icon-circle"><i class="ph ph-battery-charging" style="font-size:28px;color:var(--gold-dark);"></i></div><h3>Energy Storage</h3><p>Advancing energy storage capabilities through novel redox-flow battery applications.</p></div>
+        <div class="app-card" onclick="showPage('solutions')"><div class="app-icon-circle"><i class="ph ph-cpu" style="font-size:28px;color:var(--teal-gray);"></i></div><h3>Electronic Waste</h3><p>Efficient and environmentally friendly recovery of precious metals from e-waste.</p></div>
+      </div>
+      <div style="margin-top:32px;padding-top:32px;border-top:1px solid rgba(0,0,0,.07);display:flex;flex-wrap:wrap;gap:32px;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:10px;"><i class="ph ph-wifi-high" style="color:var(--navy);font-size:18px;"></i><span style="font-family:'Inter',sans-serif;font-weight:500;font-size:14px;">Sensors</span></div>
+        <div style="display:flex;align-items:center;gap:10px;"><i class="ph ph-shield-plus" style="color:var(--navy);font-size:18px;"></i><span style="font-family:'Inter',sans-serif;font-weight:500;font-size:14px;">Antiviral &amp; Antibacterial Coatings</span></div>
+        <div style="display:flex;align-items:center;gap:10px;"><i class="ph ph-wind" style="color:var(--navy);font-size:18px;"></i><span style="font-family:'Inter',sans-serif;font-weight:500;font-size:14px;">Air Purification</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Investor CTA -->
+  <section style="padding:100px 24px;background:var(--navy);position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;opacity:.06;"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="width:100%;height:100%;"><path d="M0,50 Q25,25 50,50 T100,50 L100,100 L0,100 Z" fill="white"/></svg></div>
+    <div class="container-sm" style="text-align:center;position:relative;">
+      <i class="ph-fill ph-chart-polar" style="font-size:52px;color:var(--gold);display:block;margin-bottom:24px;"></i>
+      <h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(28px,5vw,48px);color:#fff;margin-bottom:24px;line-height:1.15;">Beyond Gold: A Platform for Future Solutions</h2>
+      <p style="font-family:'Lato',sans-serif;font-weight:300;font-size:18px;color:rgba(255,255,255,.8);line-height:1.75;max-width:680px;margin:0 auto 44px;">Savvy investors know that true value lies in a company's dedication to its mission, balanced with diversified technology in the pipeline. Kasis materials offer a chemical foundation for an array of breakthrough technologies globally.</p>
+      <div class="btn-row" style="justify-content:center;">
+        <span class="btn-gold" onclick="showPage('investors')">View Proceeds of Investments</span>
+        <span class="btn-outline">Download Investor Deck</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><h4>Talent</h4><p>Acquisition</p></div>
+        <div class="stat"><h4>Manufacturing</h4><p>Scaling Production</p></div>
+        <div class="stat"><h4>Pilot Plant</h4><p>Initial Testing</p></div>
+        <div class="stat"><h4>IP</h4><p>Patent Protection</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<div id="page-about" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);">
+    <div class="container"><span class="section-tag" style="color:var(--gold);">Our Story</span>
+      <h1>Innovating at the<br><span class="gold-text">Frontier of Chemistry</span></h1>
+      <p>Kasis Clean Water Technologies is a cutting-edge chemical manufacturing company pioneering sustainable solutions for the world's most pressing industrial challenges.</p>
+    </div>
+  </div>
+  <section style="background:white;"><div class="container">
+    <div class="grid-2">
+      <div>
+        <span class="section-tag teal">Our Mission</span>
+        <h2 class="section-title">Combining Innovation, Expertise &amp; Environmental Commitment</h2>
+        <div class="divider"></div>
+        <p class="text-body" style="margin-bottom:18px;">At Kasis, we combine innovation, expertise, and environmental commitment to deliver tailored clean water solutions for a better tomorrow.</p>
+        <p class="text-body" style="margin-bottom:18px;">Our immediate breakthrough is demonstrated by proven high-yield gold recovery from leached solutions, making gold mining more efficient and environmentally friendly through the power of advanced chemistry.</p>
+        <p class="text-body">Based in Vancouver, BC, we are currently developing a proprietary gold/cyanide recovery process for a major industry player in Newfoundland's Golden Promise region, validating our real-world market impact.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <div class="feature-box"><div class="icon-wrap" style="background:rgba(9,60,98,.06);"><i class="ph ph-shield-check" style="font-size:22px;color:var(--navy);"></i></div><h4>Patented Technology</h4><p>Fully protected intellectual property across all KCell applications.</p></div>
+        <div class="feature-box"><div class="icon-wrap" style="background:rgba(65,154,174,.08);"><i class="ph ph-leaf" style="font-size:22px;color:var(--teal);"></i></div><h4>Non-Toxic</h4><p>Eliminating hazardous chemicals from industrial processes.</p></div>
+        <div class="feature-box"><div class="icon-wrap" style="background:rgba(241,180,20,.08);"><i class="ph ph-chart-line-up" style="font-size:22px;color:var(--gold-dark);"></i></div><h4>High Efficiency</h4><p>Superior recovery rates at ambient temperatures.</p></div>
+        <div class="feature-box"><div class="icon-wrap" style="background:rgba(55,81,93,.06);"><i class="ph ph-globe" style="font-size:22px;color:var(--teal-gray);"></i></div><h4>Global Applications</h4><p>Applicable across multiple critical industries worldwide.</p></div>
+      </div>
+    </div>
+  </div></section>
+  <section style="background:var(--gray-light);border-top:1px solid rgba(0,0,0,.06);">
+    <div class="container">
+      <div style="text-align:center;max-width:700px;margin:0 auto 60px;"><span class="section-tag teal">Competitive Advantage</span><h2 class="section-title">KCell vs. Cyanide Gold Leaching</h2></div>
+      <div style="max-width:1000px;margin:0 auto;" class="compare-table">
+        <div class="compare-header"><span style="color:rgba(255,255,255,.7);">Feature</span><span style="color:var(--gold);text-align:center;">KCell</span><span style="color:rgba(255,255,255,.5);text-align:center;">Cyanide</span></div>
+        <script>
+          const rows=[['High gold recoveries',true,true],['Fast leach kinetics',true,true],['Ambient temperature operation',true,true],['Broad applicability spectrum',true,true],['Environmentally safe & sustainable',true,false],['Positive ESG profile',true,false],['Non-toxic to humans and animals',true,false],['Environmentally friendly',true,false],['No detoxification system required',true,false],['Easy/safe to transport and handle',true,false],['Effective on Cu, sulfate, and recovery ore',true,false],['Reduced permitting process',true,false]];
+          document.write(rows.map((r,i)=>`<div class="compare-row" style="background:${i%2===0?'white':'#FAFBFC'};"><span class="feat">${r[0]}</span><div class="check" style="margin:0 auto;">✓</div><div class="${r[2]?'check':'cross'}" style="margin:0 auto;">${r[2]?'✓':'✕'}</div></div>`).join(''));
+        </script>
+      </div>
+    </div>
+  </section>
+  <div class="cta-banner">
+    <h2>Ready to Learn More?</h2>
+    <p>Connect with our team to explore how KCell technology can transform your operations.</p>
+    <div class="btn-row" style="justify-content:center;">
+      <span class="btn-gold" onclick="showPage('contact')">Contact Us <i class="ph-bold ph-arrow-right"></i></span>
+      <span class="btn-outline" onclick="showPage('solutions')">Explore Solutions</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SOLUTIONS ===== -->
+<div id="page-solutions" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--navy) 0%,var(--teal-gray) 100%);">
+    <div class="container"><span class="section-tag" style="color:var(--gold);">KCell Technology</span>
+      <h1>One Material.<br><span class="gold-text">Infinite Applications.</span></h1>
+      <p>KCell is a patented functional material with unique redox properties, enabling fast, efficient, and eco-friendly solutions across critical industries.</p>
+    </div>
+  </div>
+
+  <div class="sol-section" style="background:white;">
+    <div class="container"><div class="grid-2">
+      <div>
+        <div class="sol-icon-wrap"><div style="width:52px;height:52px;border-radius:12px;background:rgba(9,60,98,.08);display:flex;align-items:center;justify-content:center;"><i class="ph ph-pickaxe" style="font-size:26px;color:var(--navy);"></i></div><div><p class="section-tag teal">Gold Extraction &amp; Recovery</p><h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:30px;color:var(--navy);margin-top:4px;">Mineral Processing</h2></div></div>
+        <div class="divider-sm"></div>
+        <p class="text-body">KCell revolutionizes gold extraction by replacing toxic cyanide with a safer, more efficient alternative. Our two-pronged approach implements a cyanide-free leaching process while enabling concurrent gold and cyanide recovery from existing leached solutions.</p>
+        <ul class="check-list"><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>High gold recovery rates</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Fast leach kinetics at ambient temperature</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Cyanide-free leaching process</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Simultaneous gold &amp; cyanide recovery</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Effective on Cu, sulfate, and recovery ore</li></ul>
+      </div>
+      <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(9,60,98,.15);"><img src="https://images.unsplash.com/photo-1578319439584-104c94d37305?q=80&w=1200&auto=format&fit=crop" alt="Mining" style="width:100%;height:420px;object-fit:cover;"></div>
+    </div></div>
+  </div>
+
+  <div class="sol-section" style="background:var(--gray-light);">
+    <div class="container"><div class="grid-2">
+      <div style="order:2;">
+        <div class="sol-icon-wrap"><div style="width:52px;height:52px;border-radius:12px;background:rgba(65,154,174,.1);display:flex;align-items:center;justify-content:center;"><i class="ph ph-drop" style="font-size:26px;color:var(--teal);"></i></div><div><p class="section-tag teal">Industrial Water Treatment</p><h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:30px;color:var(--navy);margin-top:4px;">Water Purification</h2></div></div>
+        <div class="divider-sm"></div>
+        <p class="text-body">KCell's unique redox properties enable highly effective removal of industrial contaminants from water. Our solutions deliver cleaner water while eliminating the need for complex detoxification systems.</p>
+        <ul class="check-list"><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Active contaminant removal</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>No secondary toxic waste</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Scalable to industrial volumes</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Safe handling and transport</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Cost-effective deployment</li></ul>
+      </div>
+      <div style="order:1;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(9,60,98,.15);"><img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?q=80&w=1200&auto=format&fit=crop" alt="Water" style="width:100%;height:420px;object-fit:cover;"></div>
+    </div></div>
+  </div>
+
+  <div class="sol-section" style="background:white;">
+    <div class="container"><div class="grid-2">
+      <div>
+        <div class="sol-icon-wrap"><div style="width:52px;height:52px;border-radius:12px;background:rgba(241,180,20,.1);display:flex;align-items:center;justify-content:center;"><i class="ph ph-battery-charging" style="font-size:26px;color:var(--gold-dark);"></i></div><div><p class="section-tag gold">Redox-Flow Batteries</p><h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:30px;color:var(--navy);margin-top:4px;">Energy Storage</h2></div></div>
+        <div class="divider-sm"></div>
+        <p class="text-body">KCell's redox-active properties open entirely new possibilities for next-generation energy storage. Our materials offer a novel chemical foundation for advanced redox-flow battery architectures with superior performance characteristics.</p>
+        <ul class="check-list"><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Novel redox-active electrolytes</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>High energy density potential</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Long cycle life</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Scalable storage architecture</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Safer than conventional batteries</li></ul>
+      </div>
+      <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(9,60,98,.15);"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=1200&auto=format&fit=crop" alt="Energy" style="width:100%;height:420px;object-fit:cover;"></div>
+    </div></div>
+  </div>
+
+  <div class="sol-section" style="background:var(--gray-light);">
+    <div class="container"><div class="grid-2">
+      <div style="order:2;">
+        <div class="sol-icon-wrap"><div style="width:52px;height:52px;border-radius:12px;background:rgba(55,81,93,.08);display:flex;align-items:center;justify-content:center;"><i class="ph ph-cpu" style="font-size:26px;color:var(--teal-gray);"></i></div><div><p class="section-tag" style="color:var(--teal-gray);">Precious Metal Recovery</p><h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:30px;color:var(--navy);margin-top:4px;">Electronic Waste</h2></div></div>
+        <div class="divider-sm"></div>
+        <p class="text-body">The growing e-waste challenge requires sustainable recovery solutions. KCell enables efficient extraction of precious metals including gold, silver, and platinum group metals from electronic waste streams without harmful byproducts.</p>
+        <ul class="check-list"><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>High-yield precious metal recovery</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Non-toxic extraction process</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Applicable to diverse e-waste streams</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Reduced environmental footprint</li><li><div class="ci"><i class="ph-bold ph-check" style="font-size:12px;color:var(--teal);"></i></div>Economically viable at scale</li></ul>
+      </div>
+      <div style="order:1;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(9,60,98,.15);"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop" alt="E-waste" style="width:100%;height:420px;object-fit:cover;"></div>
+    </div></div>
+  </div>
+
+  <section style="padding:100px 24px;background:var(--navy);">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:60px;"><span class="section-tag" style="color:var(--gold);">On the Horizon</span><h2 class="section-title" style="color:#fff;">Emerging Applications</h2></div>
+      <div class="grid-3">
+        <div class="emerging-card"><div class="e-icon"><i class="ph ph-wifi-high" style="font-size:28px;color:var(--gold);"></i></div><h3>Sensors</h3><p>Next-generation electrochemical sensors leveraging KCell's unique redox properties for highly sensitive, selective detection.</p></div>
+        <div class="emerging-card"><div class="e-icon"><i class="ph ph-shield-plus" style="font-size:28px;color:var(--gold);"></i></div><h3>Antiviral &amp; Antibacterial Coatings</h3><p>KCell-based surface treatments providing lasting protection against pathogens for PPE and high-touch surfaces.</p></div>
+        <div class="emerging-card"><div class="e-icon"><i class="ph ph-wind" style="font-size:28px;color:var(--gold);"></i></div><h3>Air Purification</h3><p>Novel air filtration and purification systems using KCell's oxidative properties to neutralize airborne contaminants.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== INVESTORS ===== -->
+<div id="page-investors" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy-dark) 100%);position:relative;overflow:hidden;">
+    <div style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:rgba(241,180,20,.06);filter:blur(60px);"></div>
+    <div class="container" style="position:relative;"><span class="section-tag" style="color:var(--gold);">Investor Relations</span>
+      <h1>Invest in the<br><span class="gold-text">Future of Clean Chemistry</span></h1>
+      <p style="margin-bottom:44px;">Savvy investors know that true value lies in a company's dedication to its mission, balanced with diversified technology in the pipeline.</p>
+      <span class="btn-gold"><i class="ph ph-download-simple" style="font-size:20px;"></i> Download Investor Deck</span>
+    </div>
+  </div>
+  <section style="background:white;"><div class="container">
+    <div style="text-align:center;margin-bottom:64px;"><span class="section-tag teal">The Opportunity</span><h2 class="section-title">Beyond Gold: A Platform for Future Solutions</h2></div>
+    <div class="grid-2" style="gap:28px;">
+      <div class="card"><div class="card-icon" style="background:rgba(9,60,98,.07);"><i class="ph ph-chart-bar" style="font-size:26px;color:var(--navy);"></i></div><h3>Diversified Technology Portfolio</h3><p>While gold mining is our immediate focus, KCell's chemical foundation enables applications across water purification, energy storage, sensors, antiviral coatings, and more—each a high-potential market opportunity.</p></div>
+      <div class="card"><div class="card-icon" style="background:rgba(65,154,174,.08);"><i class="ph ph-shield-star" style="font-size:26px;color:var(--teal);"></i></div><h3>Fully Patented &amp; Protected</h3><p>Our intellectual property is fully protected across all KCell applications, providing investors with confidence in the defensibility and exclusivity of our technology platform.</p></div>
+      <div class="card"><div class="card-icon" style="background:rgba(55,81,93,.07);"><i class="ph ph-tree" style="font-size:26px;color:var(--teal-gray);"></i></div><h3>ESG Leadership</h3><p>KCell directly addresses global environmental challenges by replacing toxic industrial chemicals. Our positive ESG profile resonates with the growing universe of responsible investors.</p></div>
+      <div class="card"><div class="card-icon" style="background:rgba(241,180,20,.08);"><i class="ph ph-lightning" style="font-size:26px;color:var(--gold-dark);"></i></div><h3>Validated Market Demand</h3><p>We are currently developing a proprietary gold/cyanide recovery process for a major industry player in Newfoundland's Golden Promise region, providing real-world validation of our market impact.</p></div>
+    </div>
+  </div></section>
+  <section style="background:var(--gray-light);border-top:1px solid rgba(0,0,0,.06);"><div class="container">
+    <div style="text-align:center;margin-bottom:60px;"><span class="section-tag teal">Capital Allocation</span><h2 class="section-title">Proceeds of Investments</h2><p class="text-body" style="margin-top:20px;max-width:680px;margin-left:auto;margin-right:auto;">Investment proceeds will be strategically allocated to accelerate growth across six critical areas:</p></div>
+    <div class="grid-3">
+      <div class="proceed-card"><span class="proceed-num">01</span><i class="ph ph-users" style="font-size:28px;color:var(--gold);display:block;margin-bottom:16px;"></i><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;">Talent Acquisition</h3><p class="text-body" style="font-size:14px;">Hiring key personnel to optimize leaching and gold recovery processes, building a world-class team of chemists, engineers, and industry experts.</p></div>
+      <div class="proceed-card"><span class="proceed-num">02</span><i class="ph ph-factory" style="font-size:28px;color:var(--gold);display:block;margin-bottom:16px;"></i><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;">Material Manufacturing</h3><p class="text-body" style="font-size:14px;">Scaling production of Kasis materials to meet growing market demand and achieve cost efficiencies at industrial volumes.</p></div>
+      <div class="proceed-card"><span class="proceed-num">03</span><i class="ph ph-flask" style="font-size:28px;color:var(--gold);display:block;margin-bottom:16px;"></i><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;">Pilot Plant Initiation</h3><p class="text-body" style="font-size:14px;">Establishing initial pilot-scale testing facilities to demonstrate commercial viability and optimize processes before full-scale deployment.</p></div>
+      <div class="proceed-card"><span class="proceed-num">04</span><i class="ph ph-copyright" style="font-size:28px;color:var(--gold);display:block;margin-bottom:16px;"></i><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;">Intellectual Property</h3><p class="text-body" style="font-size:14px;">Continued patent protection and expansion of our IP portfolio across new applications and geographic markets.</p></div>
+      <div class="proceed-card"><span class="proceed-num">05</span><i class="ph ph-megaphone-simple" style="font-size:28px;color:var(--gold);display:block;margin-bottom:16px;"></i><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;">Brand Promotion</h3><p class="text-body" style="font-size:14px;">Expanding market visibility and thought leadership to establish Kasis as the leading name in sustainable industrial chemistry.</p></div>
+      <div class="proceed-card"><span class="proceed-num">06</span><i class="ph ph-compass" style="font-size:28px;color:var(--gold);display:block;margin-bottom:16px;"></i><h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:17px;color:var(--navy);margin-bottom:12px;">Market Exploration</h3><p class="text-body" style="font-size:14px;">Examining additional technical and commercialization opportunities across the full spectrum of KCell applications.</p></div>
+    </div>
+  </div></section>
+  <div class="cta-banner">
+    <h2>Interested in Investing?</h2>
+    <p>Reach out to discuss investment opportunities and learn more about Kasis's growth trajectory.</p>
+    <div class="btn-row" style="justify-content:center;">
+      <span class="btn-gold" onclick="showPage('contact')">Get In Touch <i class="ph-bold ph-arrow-right"></i></span>
+      <span class="btn-outline"><i class="ph ph-download-simple"></i> Download Deck</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEAM ===== -->
+<div id="page-team" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--teal-gray) 0%,var(--navy) 100%);">
+    <div class="container"><span class="section-tag" style="color:var(--gold);">The People Behind KCell</span>
+      <h1>Meet Our<br><span class="gold-text">Leadership Team</span></h1>
+      <p>A world-class team combining academic discovery, industry operations, and entrepreneurial execution.</p>
+    </div>
+  </div>
+  <section style="background:white;"><div class="container" style="max-width:1100px;">
+    <div class="team-card">
+      <div><div class="team-avatar" style="background:rgba(9,60,98,.08);border:3px solid rgba(9,60,98,.12);"><i class="ph ph-hard-hat" style="font-size:80px;color:var(--navy);opacity:.7;"></i></div></div>
+      <div><span class="section-tag navy" style="font-size:12px;">M.Eng. (Mining)</span><h2 class="team-name">Jeff Selder</h2><p class="team-title">CEO — Chief Executive Officer</p><div class="divider-sm"></div><p class="text-body">Jeff brings over 25 years of extensive industrial and small-scale mineral production and processing experience across all continents. His deep operational knowledge and global industry connections position Kasis to successfully commercialize KCell technology across diverse mining markets.</p></div>
+    </div>
+    <div class="team-card">
+      <div style="order:2;"><div class="team-avatar" style="background:rgba(65,154,174,.08);border:3px solid rgba(65,154,174,.12);"><i class="ph ph-flask" style="font-size:80px;color:var(--teal);opacity:.7;"></i></div></div>
+      <div style="order:1;"><span class="section-tag teal" style="font-size:12px;">PhD Organic Chemistry</span><h2 class="team-name">Dr. Andrew Grant</h2><p class="team-title">CTO — Chief Technology Officer</p><div class="divider-sm"></div><p class="text-body">Co-founder of Kasis Environmental and the discoverer of our novel redox-active materials, Dr. Grant brings 26 years of academic expertise as an Associate Professor of Chemistry at Mount Allison University. His pioneering research is the foundation of KCell technology.</p></div>
+    </div>
+    <div class="team-card">
+      <div><div class="team-avatar" style="background:rgba(55,81,93,.08);border:3px solid rgba(55,81,93,.12);"><i class="ph ph-briefcase" style="font-size:80px;color:var(--teal-gray);opacity:.7;"></i></div></div>
+      <div><span class="section-tag" style="color:var(--teal-gray);font-size:12px;">Strategic Leadership &amp; Communications</span><h2 class="team-name">Christopher Anderson</h2><p class="team-title">Director, Executive Chairman</p><div class="divider-sm"></div><p class="text-body">With over 30 years of entrepreneurial experience and a strong emphasis on strategic planning, communications, and creative marketing, Christopher has been instrumental in facilitating tens of millions in financing for public and private enterprises, with a decade-long focus on the mining sector.</p></div>
+    </div>
+  </div></section>
+  <section style="background:var(--gray-light);padding:80px 24px;border-top:1px solid rgba(0,0,0,.06);">
+    <div class="container" style="text-align:center;">
+      <h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:34px;color:var(--navy);margin-bottom:60px;">Our Core Values</h2>
+      <div class="grid-4">
+        <div class="value-item"><div class="value-icon" style="background:rgba(9,60,98,.07);"><i class="ph ph-test-tube" style="font-size:28px;color:var(--navy);"></i></div><h3>Innovation</h3><p>Pushing the boundaries of what's possible in functional materials chemistry.</p></div>
+        <div class="value-item"><div class="value-icon" style="background:rgba(65,154,174,.08);"><i class="ph ph-leaf" style="font-size:28px;color:var(--teal);"></i></div><h3>Sustainability</h3><p>Every solution we develop prioritizes environmental safety and responsibility.</p></div>
+        <div class="value-item"><div class="value-icon" style="background:rgba(241,180,20,.08);"><i class="ph ph-handshake" style="font-size:28px;color:var(--gold-dark);"></i></div><h3>Integrity</h3><p>Building trust with clients, investors, and the communities we serve.</p></div>
+        <div class="value-item"><div class="value-icon" style="background:rgba(55,81,93,.07);"><i class="ph ph-rocket-launch" style="font-size:28px;color:var(--teal-gray);"></i></div><h3>Impact</h3><p>Focused on solving real-world problems at industrial scale.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== NEWS ===== -->
+<div id="page-news" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%);">
+    <div class="container"><span class="section-tag" style="color:var(--gold);">Latest Updates</span>
+      <h1>News &amp;<br><span class="gold-text">Press Releases</span></h1>
+      <p>Stay up to date with the latest developments from Kasis Clean Water Technologies.</p>
+    </div>
+  </div>
+  <section style="background:white;"><div class="container">
+    <!-- Featured -->
+    <div class="news-featured">
+      <div style="position:relative;">
+        <img src="https://images.unsplash.com/photo-1578319439584-104c94d37305?q=80&w=900&auto=format&fit=crop" alt="" style="width:100%;height:400px;object-fit:cover;">
+        <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(9,60,98,.3),transparent);"></div>
+        <span style="position:absolute;top:24px;left:24px;background:var(--gold);color:var(--navy);font-family:'Inter',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:4px;">Featured</span>
+      </div>
+      <div class="news-featured-content">
+        <span style="font-family:'Inter',sans-serif;font-weight:600;font-size:12px;color:var(--navy);letter-spacing:1.5px;text-transform:uppercase;">Company Update · March 2025</span>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:26px;color:var(--navy);margin:16px 0 20px;line-height:1.25;">Kasis Advances KCell Gold Recovery Process with Major Industry Partner</h2>
+        <p class="text-body" style="margin-bottom:32px;">Kasis Clean Water Technologies announces significant progress in the development of a proprietary gold/cyanide recovery process for a major industry player in Newfoundland's Golden Promise region.</p>
+        <a style="display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-weight:600;font-size:15px;color:var(--navy);cursor:pointer;border-bottom:2px solid var(--gold);padding-bottom:2px;">Read More <i class="ph-bold ph-arrow-right"></i></a>
+      </div>
+    </div>
+    <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:22px;color:var(--navy);margin-bottom:32px;">More News</h3>
+    <div class="news-grid">
+      <article class="news-card">
+        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?q=80&w=800&auto=format&fit=crop" alt="">
+        <div class="news-card-body">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span class="news-tag" style="background:rgba(65,154,174,.1);color:var(--teal);">Technology</span><span style="font-family:'Lato',sans-serif;font-size:13px;color:#999;">January 2025</span></div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:14px;line-height:1.35;">KCell Demonstrates Superior Performance in Ambient Temperature Gold Extraction</h3>
+          <p style="font-family:'Lato',sans-serif;font-size:14px;color:var(--gray-dark);line-height:1.65;margin-bottom:24px;">New laboratory results confirm that KCell achieves high gold recovery rates at ambient temperatures, significantly outperforming traditional cyanide leaching methods.</p>
+          <a style="display:inline-flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;color:var(--teal);cursor:pointer;">Read More <i class="ph-bold ph-arrow-right" style="font-size:14px;"></i></a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="https://images.unsplash.com/photo-1559825481-12a05cc00344?q=80&w=800&auto=format&fit=crop" alt="">
+        <div class="news-card-body">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span class="news-tag" style="background:rgba(55,81,93,.08);color:var(--teal-gray);">Innovation</span><span style="font-family:'Lato',sans-serif;font-size:13px;color:#999;">November 2024</span></div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:14px;line-height:1.35;">Kasis Expands Patent Portfolio Across New KCell Applications</h3>
+          <p style="font-family:'Lato',sans-serif;font-size:14px;color:var(--gray-dark);line-height:1.65;margin-bottom:24px;">Kasis Clean Water Technologies announces the expansion of its intellectual property portfolio to cover additional KCell applications in water purification, energy storage, and antiviral surface coatings.</p>
+          <a style="display:inline-flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;color:var(--teal);cursor:pointer;">Read More <i class="ph-bold ph-arrow-right" style="font-size:14px;"></i></a>
+        </div>
+      </article>
+      <article class="news-card">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=800&auto=format&fit=crop" alt="">
+        <div class="news-card-body">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;"><span class="news-tag" style="background:rgba(241,180,20,.1);color:var(--gold-dark);">Company</span><span style="font-family:'Lato',sans-serif;font-size:13px;color:#999;">September 2024</span></div>
+          <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:var(--navy);margin-bottom:14px;line-height:1.35;">Kasis Clean Water Technologies Established in Vancouver, BC</h3>
+          <p style="font-family:'Lato',sans-serif;font-size:14px;color:var(--gray-dark);line-height:1.65;margin-bottom:24px;">Kasis formally establishes its headquarters in Vancouver, British Columbia, positioning itself at the heart of Canada's resource and innovation ecosystem.</p>
+          <a style="display:inline-flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;color:var(--teal);cursor:pointer;">Read More <i class="ph-bold ph-arrow-right" style="font-size:14px;"></i></a>
+        </div>
+      </article>
+    </div>
+  </div></section>
+  <div class="newsletter-section">
+    <i class="ph ph-bell-ringing" style="font-size:44px;color:var(--gold);display:block;margin-bottom:20px;"></i>
+    <h2>Stay Informed</h2>
+    <p>Get the latest news and updates from Kasis delivered directly to your inbox.</p>
+    <div class="newsletter-form"><input type="email" placeholder="Your email address"><button>Subscribe</button></div>
+  </div>
+</div>
+
+<!-- ===== CONTACT ===== -->
+<div id="page-contact" class="page">
+  <div class="page-hero" style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);">
+    <div class="container"><span class="section-tag" style="color:var(--gold);">Get in Touch</span>
+      <h1>Contact<br><span class="gold-text">Our Team</span></h1>
+      <p>Whether you're an investor, industry partner, or potential customer, we'd love to hear from you.</p>
+    </div>
+  </div>
+  <section style="background:white;"><div class="container">
+    <div class="contact-grid">
+      <div>
+        <h2 style="font-family:'Inter',sans-serif;font-weight:700;font-size:30px;color:var(--navy);margin-bottom:16px;">We'd Love to Hear From You</h2>
+        <div class="divider"></div>
+        <p class="text-body" style="margin-bottom:48px;">Whether you're exploring KCell for your operations, seeking investment opportunities, or looking to partner with us — our team is ready to connect.</p>
+        <div class="contact-info-item"><div class="contact-icon" style="background:rgba(9,60,98,.07);"><i class="ph ph-map-pin" style="font-size:22px;color:var(--navy);"></i></div><div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px;">Headquarters</p><p class="text-body" style="font-size:16px;">Vancouver, BC, Canada</p></div></div>
+        <div class="contact-info-item"><div class="contact-icon" style="background:rgba(65,154,174,.08);"><i class="ph ph-envelope-simple" style="font-size:22px;color:var(--teal);"></i></div><div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px;">Email</p><a href="mailto:info@kasis.ca" style="font-family:'Lato',sans-serif;font-size:16px;color:var(--gray-dark);">info@kasis.ca</a></div></div>
+        <div class="contact-info-item"><div class="contact-icon" style="background:rgba(55,81,93,.07);"><i class="ph ph-globe" style="font-size:22px;color:var(--teal-gray);"></i></div><div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px;">Website</p><a href="https://www.kasis.ca" style="font-family:'Lato',sans-serif;font-size:16px;color:var(--gray-dark);">www.kasis.ca</a></div></div>
+        <div class="contact-info-item"><div class="contact-icon" style="background:rgba(241,180,20,.08);"><i class="ph ph-linkedin-logo" style="font-size:22px;color:var(--gold-dark);"></i></div><div><p style="font-family:'Inter',sans-serif;font-weight:700;font-size:13px;color:var(--navy);margin-bottom:4px;">LinkedIn</p><p class="text-body" style="font-size:16px;">Kasis Clean Water Technologies</p></div></div>
+      </div>
+      <div id="contact-form-wrap">
+        <form onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name" required></div>
+            <div class="form-group"><label>Company / Organization</label><input type="text" placeholder="Your company"></div>
+          </div>
+          <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required></div>
+          <div class="form-group"><label>Subject</label><input type="text" placeholder="How can we help?" required></div>
+          <div class="form-group"><label>Message</label><textarea rows="6" placeholder="Tell us about your project, questions, or how we can help..." required></textarea></div>
+          <button type="submit" class="btn-gold" style="width:100%;justify-content:center;font-size:16px;cursor:pointer;">Send Message <i class="ph-bold ph-paper-plane-tilt" style="font-size:18px;"></i></button>
+        </form>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<!-- FOOTER (shared) -->
+<footer>
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" onclick="showPage('home')" style="margin-bottom:0;">
+          <svg width="32" height="36" viewBox="0 0 120 130" fill="none"><path d="M60 5C60 5 90 45 90 72C90 89 76.6 103 60 103C43.4 103 30 89 30 72C30 45 60 5 60 5Z" fill="#F1B414"/><path d="M30 72C30 72 32 60 40 63C48 66 52 78 60 78C68 78 72 66 80 63C88 60 90 72 90 72C90 89 76.6 103 60 103C43.4 103 30 89 30 72Z" fill="#093C62"/><path d="M38 70C42 62 50 65 56 70C60 73 62 72 66 68" stroke="white" stroke-width="3.5" stroke-linecap="round" fill="none"/></svg>
+          <span style="font-family:'Inter',sans-serif;font-weight:800;font-size:24px;color:white;">Kasis</span>
+        </div>
+        <p>Pioneering functional materials to revolutionize mining and deliver tailored clean water solutions for a better tomorrow.</p>
+        <div><a class="social-link" href="#"><i class="ph-fill ph-linkedin-logo"></i></a><a class="social-link" href="#"><i class="ph-fill ph-twitter-logo"></i></a></div>
+      </div>
+      <div>
+        <div class="footer-col"><h4>Company</h4></div>
+        <span class="footer-link" onclick="showPage('about')">About Us</span>
+        <span class="footer-link" onclick="showPage('team')">Meet our Team</span>
+        <span class="footer-link" onclick="showPage('news')">News Releases</span>
+        <span class="footer-link" onclick="showPage('contact')">Careers</span>
+      </div>
+      <div>
+        <div class="footer-col"><h4>Solutions</h4></div>
+        <span class="footer-link" onclick="showPage('solutions')">KCell Technology</span>
+        <span class="footer-link" onclick="showPage('solutions')">Mineral Processing</span>
+        <span class="footer-link" onclick="showPage('solutions')">Water Purification</span>
+        <span class="footer-link" onclick="showPage('solutions')">Energy Storage</span>
+      </div>
+      <div>
+        <div class="footer-col"><h4>Contact Us</h4></div>
+        <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:14px;"><i class="ph ph-map-pin" style="color:var(--gold);font-size:18px;margin-top:1px;"></i><span class="footer-link" style="cursor:default;">Vancouver, BC, Canada</span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;"><i class="ph ph-envelope-simple" style="color:var(--gold);font-size:18px;"></i><a href="mailto:info@kasis.ca" class="footer-link">info@kasis.ca</a></div>
+        <div style="display:flex;align-items:center;gap:12px;"><i class="ph ph-globe" style="color:var(--gold);font-size:18px;"></i><a href="https://www.kasis.ca" class="footer-link">www.kasis.ca</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Kasis Clean Water Technologies. All rights reserved.</p>
+      <div style="display:flex;gap:24px;"><a href="#" class="footer-link" style="font-size:12px;">Privacy Policy</a><a href="#" class="footer-link" style="font-size:12px;">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  const map = {about:'About Us',solutions:'Solutions',investors:'Investors',team:'Team',news:'News'};
+  document.querySelectorAll('.nav-link').forEach(l => { if(l.textContent.trim() === map[id]) l.classList.add('active'); });
+  window.scrollTo({top:0,behavior:'smooth'});
+  // close mobile menu
+  document.getElementById('mobile-menu').classList.remove('open');
+}
+
+function toggleMobile() {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('open');
+  document.getElementById('ham-icon').className = m.classList.contains('open') ? 'ph ph-x' : 'ph ph-list';
+  document.getElementById('ham-icon').style.fontSize = '28px';
+  document.getElementById('ham-icon').style.color = 'var(--navy)';
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('contact-form-wrap').innerHTML = `
+    <div class="success-box">
+      <div class="s-icon"><i class="ph ph-check-circle" style="font-size:40px;color:var(--teal);"></i></div>
+      <h3 style="font-family:'Inter',sans-serif;font-weight:700;font-size:24px;color:var(--navy);margin-bottom:16px;">Message Sent!</h3>
+      <p style="font-family:'Lato',sans-serif;font-size:16px;color:var(--gray-dark);">Thank you for reaching out. Our team will get back to you within 1–2 business days.</p>
+    </div>`;
+}
+
+// Scroll nav effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('main-nav');
+  nav.style.boxShadow = window.scrollY > 20 ? '0 4px 20px rgba(9,60,98,.1)' : '0 2px 16px rgba(9,60,98,.06)';
+});
+</script>
+</body>
+</html>
